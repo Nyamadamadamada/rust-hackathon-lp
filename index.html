@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Rust ハッカソン 2026 ｜ 初学者向け 1-Day ハッカソン</title>
+        <meta
+            name="description"
+            content="「Rustで何か作りたい」を形にしよう！ 一歩踏み出すための1-Dayハッカソン。2026年11月21日（土）・東京・参加費無料。初学者歓迎、学生も大歓迎。"
+        />
+
+        <!-- OGP -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Rust ハッカソン 2026" />
+        <meta
+            property="og:description"
+            content="「Rustで何か作りたい」を形にしよう！ 一歩踏み出すための1-Dayハッカソン。"
+        />
+        <!-- TODO: OGP画像を設定 -->
+        <meta property="og:image" content="img/kani/color.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <link rel="icon" href="img/kani/favicon.ico" />
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="assets/css/style.css" />
+
+        <!-- 初回イントロ: 再生済みなら一瞬の表示も防ぐ（チラつき防止） -->
+        <script>
+            try {
+                if (/(?:^|;\s*)introSeen=1(?:;|$)/.test(document.cookie))
+                    document.documentElement.classList.add("intro-done");
+            } catch (e) {}
+        </script>
+    </head>
+    <body>
+        <!-- ============ 初回アクセス イントロ演出 ============ -->
+        <div class="intro" id="intro" aria-hidden="true">
+            <p class="intro__tags">
+                <span class="intro__tag">#Rustハッカソン2026</span>
+                <span class="intro__tag">#はじめてのRust</span>
+            </p>
+        </div>
+
+        <!-- ============ グローバルナビ ============ -->
+        <header class="nav" id="nav">
+            <div class="nav__inner container">
+                <nav class="nav__menu" aria-label="グローバルナビゲーション">
+                    <a href="#overview">概要</a>
+                    <a href="#program">プログラム</a>
+                    <a href="#guests">スピーカー</a>
+                    <a href="#warmup">ぷち勉強会</a>
+                    <a href="#faq">FAQ</a>
+                    <!-- TODO: エントリーフォームURLを設定 -->
+                    <a href="#" class="hero__entry-btn nav__cta"
+                        >エントリーはこちら<span
+                            class="hero__entry-icon"
+                            aria-hidden="true"
+                            >▶</span
+                        ></a
+                    >
+                </nav>
+                <button
+                    class="nav__toggle"
+                    id="navToggle"
+                    aria-label="メニューを開く"
+                    aria-expanded="false"
+                >
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- ============ § 1. ファーストビュー（Hero） ============ -->
+            <section class="hero" id="hero">
+                <div class="container hero__inner">
+                    <img
+                        src="img/hero/Rustハッカソン2026.png"
+                        alt="Rust ハッカソン 2026"
+                        class="hero__title-img reveal"
+                    />
+                    <img
+                        src="img/hero/ペアプロ.png"
+                        alt="ノートPCを囲んでペアプログラミングをする2人のイラスト"
+                        class="hero__illust reveal"
+                        id="heroIllust"
+                        role="button"
+                        tabindex="0"
+                        aria-label="クリックしてカニを飛ばそう"
+                    />
+                    <img
+                        src="img/hero/日付.png"
+                        alt="2026.11.21 in Tokyo"
+                        class="hero__date-img reveal"
+                    />
+                </div>
+                <!-- TODO: エントリーフォームURLを設定 -->
+                <div class="hero__entry reveal">
+                    <div class="container hero__entry-inner">
+                        <p class="hero__deadline">
+                            参加申し込みは、<strong>11/19(木)</strong> まで
+                        </p>
+                        <a href="#" class="hero__entry-btn">
+                            エントリーはこちら<span
+                                class="hero__entry-icon"
+                                aria-hidden="true"
+                                >▶</span
+                            >
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ § 2. イントロダクション（コンセプト） ============ -->
+            <section class="section concept" id="concept">
+                <div class="container concept__inner">
+                    <p class="label reveal">CONCEPT</p>
+                    <h2 class="concept__head reveal">
+                        <span class="mark">Rustで何か作ってみたい！</span><br />
+                        そんなあなたを応援します！！
+                    </h2>
+                    <div class="concept__body reveal">
+                        <p>
+                            「Rustで何か作ってみたい」「Rustっておもしろそう」<br />
+                            ——そう思っても、なかなか手が動かない。<br />
+                            そんなあなたの背中を押したくて、このイベントを始めました。
+                        </p>
+                        <p>
+                            高速な処理、安全な設計、厳しくも、やさしいコンパイラー。<br />
+                            コマンドラインツールからアプリ、人工衛星まで<br />
+                            ——Rustには、ワクワクする可能性が詰まっています。
+                        </p>
+                        <p>
+                            このイベントは、その<strong>Rustで実際に何かを作ってみる一日</strong>です。<br />
+                            経験もキャリアも問いません。学生さんも大歓迎。<br />
+                            さあ、はじめの一歩を踏み出しましょう。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="crab-divider reveal" />
+
+            <!-- ============ § 3. 開催概要 ============ -->
+            <section class="section overview" id="overview">
+                <div class="container overview__inner">
+                    <p class="label reveal">OVERVIEW</p>
+                    <h2 class="section__title reveal">開催概要</h2>
+                    <dl class="overview__list reveal">
+                        <div class="overview__row">
+                            <dt>日 時</dt>
+                            <dd>2026年11月21日（土）</dd>
+                        </div>
+                        <div class="overview__row">
+                            <dt>参加費</dt>
+                            <dd>無料</dd>
+                        </div>
+                        <div class="overview__row">
+                            <dt>形 式</dt>
+                            <dd>オフライン（会場参加のみ）</dd>
+                        </div>
+                        <div class="overview__row">
+                            <dt>対 象</dt>
+                            <dd>Rust未経験〜 ／ 学生歓迎</dd>
+                        </div>
+                        <div class="overview__row overview__row--venue">
+                            <dt>会 場</dt>
+                            <dd>
+                                PASONA SQUARE<br />
+                                〒107-8352 東京都港区南青山3-1-30<br />
+                                <span class="overview__sub"
+                                    >東京メトロ 外苑前駅 1a出口 ／ 表参道駅
+                                    A4出口 いずれも徒歩約5分</span
+                                >
+                                <div class="overview__map">
+                                    <iframe
+                                        src="https://maps.google.com/maps?q=PASONA%20SQUARE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%8D%97%E9%9D%92%E5%B1%B13-1-30&output=embed"
+                                        title="PASONA SQUARE の地図"
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer-when-downgrade"
+                                        allowfullscreen
+                                    ></iframe>
+                                </div>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- ============ § 5. プログラム構成（当日タイムテーブル） ============ -->
+            <section class="section program" id="program">
+                <div class="container program__inner">
+                    <p class="label reveal">
+                        PROGRAM <span class="label__sub">(1-Day)</span>
+                    </p>
+                    <h2 class="section__title reveal">当日のタイムテーブル</h2>
+                    <ol class="timeline timeline--day reveal">
+                        <li class="timeline__item">
+                            <span class="timeline__date">09:30</span
+                            ><span class="timeline__node"></span>
+                            <div class="timeline__content">
+                                <span class="timeline__label">受付・開場</span>
+                            </div>
+                        </li>
+                        <li class="timeline__item">
+                            <span class="timeline__date">10:00</span
+                            ><span class="timeline__node"></span>
+                            <div class="timeline__content">
+                                <span class="timeline__label"
+                                    >オープニング / チーム発表</span
+                                >
+                            </div>
+                        </li>
+                        <li class="timeline__item">
+                            <span class="timeline__date">10:30</span
+                            ><span class="timeline__node"></span>
+                            <div class="timeline__content">
+                                <span class="timeline__label"
+                                    >ハッカソン開始（開発）</span
+                                ><span class="timeline__sub"
+                                    >※環境構築サポートあり</span
+                                >
+                            </div>
+                        </li>
+                        <li class="timeline__item">
+                            <span class="timeline__date">17:00</span
+                            ><span class="timeline__node"></span>
+                            <div class="timeline__content">
+                                <span class="timeline__label">成果発表</span>
+                            </div>
+                        </li>
+                        <li class="timeline__item">
+                            <span class="timeline__date">17:30</span
+                            ><span class="timeline__node"></span>
+                            <div class="timeline__content">
+                                <span class="timeline__label"
+                                    >基調講演</span
+                                ><span class="timeline__sub"
+                                    >スピーカーによるRustに関する講演</span
+                                >
+                            </div>
+                        </li>
+                        <li class="timeline__item">
+                            <span class="timeline__date">18:00</span
+                            ><span class="timeline__node"></span>
+                            <div class="timeline__content">
+                                <span class="timeline__label"
+                                    >表彰式</span
+                                >
+                            </div>
+                        </li>
+                        <li class="timeline__item">
+                            <span class="timeline__date">18:30</span
+                            ><span class="timeline__node"></span>
+                            <div class="timeline__content">
+                                <span class="timeline__label"
+                                    >懇親会（任意）</span
+                                ><span class="timeline__sub"
+                                    >終了 19:45 予定</span
+                                >
+                            </div>
+                        </li>
+                        <li class="timeline__item timeline__item--deco">
+                            <img
+                                src="img/kani/wink.png"
+                                alt=""
+                                class="timeline__deco"
+                            />
+                        </li>
+                    </ol>
+                    <p class="program__note reveal">
+                        懇親会は任意です。時間は仮のため変更の可能性があります。
+                    </p>
+
+                </div>
+            </section>
+
+            <!-- ============ § 5.5a ゲストへの切り替え演出（オレンジカニ帯） ============ -->
+            <hr class="crab-divider crab-divider--orange reveal" />
+
+            <!-- ============ § 5.5 ゲスト（GUESTS） ============ -->
+            <section class="section guests" id="guests">
+                <div class="container guests__inner">
+                    <p class="label reveal">SPEAKERS</p>
+                    <h2 class="section__title reveal">スピーカー</h2>
+                    <p class="guests__lead reveal">
+                        スピーカーにはRustに関する基調講演をしていただきます。
+                    </p>
+                    <div class="guests__grid reveal">
+                        <article class="guest">
+                            <div class="guest__avatar">
+                                <img
+                                    src="img/sample/icon1.jpg"
+                                    alt="ゲスト1のアイコン"
+                                />
+                            </div>
+                            <div class="guest__body">
+                                <p class="guest__name">Guest Speaker 01</p>
+                                <p class="guest__role">Rustエンジニア</p>
+                                <p class="guest__topic">
+                                    基調講演「Rustの魅力と可能性」
+                                </p>
+                            </div>
+                        </article>
+                        <article class="guest">
+                            <div class="guest__avatar">
+                                <img
+                                    src="img/sample/icon2.jpg"
+                                    alt="ゲスト2のアイコン"
+                                />
+                            </div>
+                            <div class="guest__body">
+                                <p class="guest__name">Guest Speaker 02</p>
+                                <p class="guest__role">Rustエンジニア</p>
+                                <p class="guest__topic">
+                                    基調講演「実プロダクトで活きるRust」
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ============ § 7. お昼のRustぷち勉強会 ============ -->
+            <section class="section warmup" id="warmup">
+                <div class="container warmup__inner">
+                    <p class="label reveal">WARM-UP</p>
+                    <h2 class="section__title reveal">お昼のRustぷち勉強会</h2>
+                    <p class="warmup__catch reveal">
+                        ハッカソンの“予習”にぴったりの関連イベント。<br />Rustに触れたことがない人も大歓迎！
+                    </p>
+                    <p class="warmup__desc reveal">
+                        お昼の30分でRustをやさしく学べるぷち勉強会を全3回開催します。
+                        <br/>Rustに詳しくなって、ハッカソンで大活躍できちゃうかも!?
+                        <br />※勉強会に出ていなくても、ハッカソンには参加いただけます。
+                    </p>
+                    <div class="warmup__list reveal">
+                        <article class="card card--thumb">
+                            <div class="card__thumb card__thumb--01">
+                                <span class="card__num">#01</span>
+                                <img
+                                    src="img/kani/color.png"
+                                    alt=""
+                                    class="card__thumb-img"
+                                />
+                            </div>
+                            <div class="card__body">
+                                <span class="card__tag">入門 / エラー処理</span>
+                                <h3 class="card__title">
+                                    ResultとOption型でエラーハンドリング
+                                </h3>
+                                <p class="card__date">
+                                    10/14<small>（仮）</small
+                                    ><span class="card__time">12:00~12:30</span>
+                                </p>
+                            </div>
+                        </article>
+                        <article class="card card--thumb">
+                            <div class="card__thumb card__thumb--02">
+                                <span class="card__num">#02</span>
+                                <img
+                                    src="img/kani/orange.png"
+                                    alt=""
+                                    class="card__thumb-img"
+                                />
+                            </div>
+                            <div class="card__body">
+                                <span class="card__tag">入門 / 所有権</span>
+                                <h3 class="card__title">所有権と仲良くしよう</h3>
+                                <p class="card__date">
+                                    10/21<small>（仮）</small
+                                    ><span class="card__time">12:00~12:30</span>
+                                </p>
+                            </div>
+                        </article>
+                        <article class="card card--thumb">
+                            <div class="card__thumb card__thumb--03">
+                                <span class="card__num">#03</span>
+                                <img
+                                    src="img/kani/wink.png"
+                                    alt=""
+                                    class="card__thumb-img"
+                                />
+                            </div>
+                            <div class="card__body">
+                                <span class="card__tag">実践 / CLI</span>
+                                <h3 class="card__title">
+                                    echoアプリをつくってみよう
+                                </h3>
+                                <p class="card__date">
+                                    10/28<small>（仮）</small
+                                    ><span class="card__time">12:00~12:30</span>
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="warmup__link reveal">
+                        学習リソース：
+                        <a
+                            href="https://doc.rust-jp.rs/rust-by-example-ja/index.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >Rust By Example 日本語版 →</a
+                        >
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============ § 8. よくあるご質問（FAQ） ============ -->
+            <section class="section faq" id="faq">
+                <div class="container faq__inner">
+                    <p class="label reveal">FAQ</p>
+                    <h2 class="section__title section__title--faq reveal">
+                        <img
+                            src="img/kani/hatena.png"
+                            alt=""
+                            class="faq__deco"
+                        />よくあるご質問
+                    </h2>
+                    <div class="faq__list reveal">
+                        <details class="faq__item">
+                            <summary>
+                                Rust上級者ですが参加して良いですか？
+                            </summary>
+                            <div class="faq__answer">
+                                <p>
+                                    はい、大丈夫です。「Rustで何か作りたい！」という気持ちがあればどなたでも歓迎します。
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq__item">
+                            <summary>
+                                Rustを全く触ったことがないですが、参加して良いですか？
+                            </summary>
+                            <div class="faq__answer">
+                                <p>
+                                    はい、大丈夫です。本番中に学びながらアウトプットを目指してください。環境構築はサポートします。ただし、プログラミング経験が全くない方は、事前に学習してからの参加を推奨します。
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq__item">
+                            <summary>
+                                チームは何人ですか？どうやって決まりますか？
+                            </summary>
+                            <div class="faq__answer">
+                                <p>
+                                    1チーム2〜3名です。お互いに教えあってほしいのでチーム制にしています。申込時の学習レベルが近い方同士で組んでいただきます。ペアプロを推奨しますが、分担作業がチームに合う場合はお任せします。
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq__item">
+                            <summary>生成AIは使っても良いですか？</summary>
+                            <div class="faq__answer">
+                                <p>
+                                    条件付きで使用可能です。本イベントは、Rustで何かを作る第一歩としての場であり、学びの場でもあります。
+                                    生成AIを使えば、簡単にアウトプットできてしまいますが、「Rustって楽しい！」と魅力を感じてもらうには、0からコードを生成することは推奨できません。
+                                    ただし、エラー内容の相談や改善コードの提案を受け取るのは問題ありません。
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq__item">
+                            <summary>審査基準は？</summary>
+                            <div class="faq__answer">
+                                <p>
+                                    本イベントは「Rustで何か作ってみたい！」という気持ちを大切にしたいので、完成度や技術力だけでなく、チャレンジ精神も評価されるような審査基準を設ける予定です。
+                                </p>
+                            </div>
+                        </details>
+                        <details class="faq__item">
+                            <summary>懇親会は必須ですか？</summary>
+                            <div class="faq__answer">
+                                <p>いいえ、任意です。Rustを学ぶ仲間たちと交流するせっかくの機会ですので、参加をご希望の方は是非ご参加ください！</p>
+                            </div>
+                        </details>
+                        <details class="faq__item">
+                            <summary>学生も参加して良いですか？</summary>
+                            <div class="faq__answer">
+                                <p>はい、大歓迎です。</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ § 9. スポンサー（協賛） ============ -->
+            <section class="section sponsors" id="sponsors">
+                <div class="container sponsors__inner">
+                    <p class="label reveal">SPONSORS</p>
+                    <h2 class="section__title reveal">協賛</h2>
+                    <!-- TODO: 実スポンサーロゴに差し替え -->
+                    <div class="sponsors__grid reveal">
+                        <div class="sponsors__logo">
+                            <img
+                                src="img/sample/会社ロゴ_dummy.png"
+                                alt="協賛企業ロゴ（ダミー）"
+                            />
+                        </div>
+                        <div class="sponsors__logo">
+                            <img
+                                src="img/sample/会社ロゴ_dummy.png"
+                                alt="協賛企業ロゴ（ダミー）"
+                            />
+                        </div>
+                        <div class="sponsors__logo">
+                            <img
+                                src="img/sample/会社ロゴ_dummy.png"
+                                alt="協賛企業ロゴ（ダミー）"
+                            />
+                        </div>
+                        <div class="sponsors__logo">
+                            <img
+                                src="img/sample/会社ロゴ_dummy.png"
+                                alt="協賛企業ロゴ（ダミー）"
+                            />
+                        </div>
+                    </div>
+                    <p class="sponsors__note reveal">
+                        協賛企業募集中 ／ お問い合わせはこちらまで。
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- ============ § 10. フッター（最終CTA・SNS・コピーライト） ============ -->
+        <footer class="footer" id="footer">
+            <div class="container footer__inner">
+                <p class="footer__lead reveal">
+                    Rust開発への一歩<br />踏み出そう！
+                </p>
+                <!-- TODO: エントリーフォームURLを設定 -->
+                <a href="#" class="hero__entry-btn reveal">
+                    参加エントリー<span
+                        class="hero__entry-icon"
+                        aria-hidden="true"
+                        >▶</span
+                    >
+                </a>
+
+                <div class="footer__brand reveal">
+                    <img
+                        src="img/kani/orange.png"
+                        alt=""
+                        class="footer__mascot"
+                        aria-hidden="true"
+                    />
+                    <span class="footer__title"
+                        ><span class="en">Rust</span> ハッカソン
+                        <span class="en">2026</span></span
+                    >
+                </div>
+
+                <p class="footer__tags reveal" aria-label="ハッシュタグ">
+                    <span class="footer__tag">#Rustハッカソン2026</span>
+                    <span class="footer__tag">#はじめてのRust</span>
+                </p>
+
+                <nav class="footer__sns reveal" aria-label="SNS">
+                    <!-- TODO: SNSアカウントのURLを設定 -->
+                    <a href="#" target="_blank" rel="noopener noreferrer"
+                        >X / Twitter</a
+                    >
+                </nav>
+
+                <p class="footer__copy">© 2026 Rust ハッカソン</p>
+            </div>
+        </footer>
+
+        <script src="assets/js/main.js"></script>
+    </body>
+</html>
